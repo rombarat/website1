@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS, mailHref, telHref, waHref, WA_DEFAULT_HE } from '../config';
+
+const jobTypes = ['ספרייה או ארון בהתאמה', 'נגרות מטבח', 'רהיט מעץ מלא', 'הנדימן, תיקון או התקנה', 'משהו אחר'];
+---
+
+<Base
+  title="צור קשר"
+  description="יצירת קשר עם יואב ברוייר, נגר והנדימן בתל אביב-יפו: וואטסאפ וטלפון 052-3229488, מייל ybreuer91@gmail.com. מדידה בבית בתיאום מראש."
+  noFloat
+>
+  <section class="page-x pt-10 pb-16 md:pt-14" aria-labelledby="contact-title">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <div>
+        <h1 id="contact-title" class="text-step-4 md:text-step-5">צור קשר</h1>
+        <p class="mt-4 max-w-[48ch] text-step-1 text-graphite-soft">
+          מלאו את הפרטים, וההודעה תיפתח בוואטסאפ מוכנה לשליחה. אפשר לצרף שם גם תמונות של המקום.
+        </p>
+
+        <form class="mt-10 grid max-w-[36rem] gap-6" novalidate data-wa-form>
+          <div>
+            <label for="f-name" class="field-label">שם</label>
+            <input id="f-name" name="name" type="text" class="field" autocomplete="name" required aria-describedby="f-name-err" />
+            <p id="f-name-err" class="mt-1.5 hidden text-step--1 font-semibold text-[#a3261d]" data-err>כתבו את השם שלכם.</p>
+          </div>
+          <div>
+            <label for="f-phone" class="field-label">טלפון</label>
+            <input
+              id="f-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              class="field ltr text-start nums"
+              autocomplete="tel"
+              required
+              aria-describedby="f-phone-err"
+            />
+            <p id="f-phone-err" class="mt-1.5 hidden text-step--1 font-semibold text-[#a3261d]" data-err>כתבו מספר טלפון תקין, למשל 050-1234567.</p>
+          </div>
+          <div>
+            <label for="f-type" class="field-label">סוג העבודה</label>
+            <select id="f-type" name="type" class="field">
+              {jobTypes.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="f-msg" class="field-label">ספרו בקצרה על העבודה <span class="font-normal text-graphite-soft">(לא חובה)</span></label>
+            <textarea id="f-msg" name="message" rows="5" class="field resize-y"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">
+              <Icon name="whatsapp" />
+              פתיחת ההודעה בוואטסאפ
+            </button>
+            <p class="mt-3 text-step--1 text-graphite-soft">הפרטים לא נשמרים באתר. הם נשלחים רק כהודעת וואטסאפ שאתם שולחים בעצמכם.</p>
+          </div>
+        </form>
+        <noscript>
+          <p class="mt-6">
+            הטופס צריך JavaScript. אפשר לשלוח הודעה ישירות:{' '}
+            <a class="link" href={waHref(WA_DEFAULT_HE)}>וואטסאפ</a>
+          </p>
+        </noscript>
+      </div>
+
+      <aside aria-labelledby="direct-title" class="lg:pt-24">
+        <h2 id="direct-title" class="text-step-2">או ישירות</h2>
+        <ul class="mt-5 border-t border-graphite">
+          <li class="border-b border-rule">
+            <a href={telHref} class="group flex min-h-16 items-center gap-4 py-3 no-underline">
+              <Icon name="phone" class="h-6 w-6 flex-none text-oak-dark" />
+              <span>
+                <span class="block text-step--1 text-graphite-soft">טלפון</span>
+                <span class="ltr nums block text-step-1 font-semibold group-hover:text-oak-dark">{BUSINESS.phoneDisplay}</span>
+              </span>
+            </a>
+          </li>
+          <li class="border-b border-rule">
+            <a href={waHref(WA_DEFAULT_HE)} target="_blank" rel="noopener" class="group flex min-h-16 items-center gap-4 py-3 no-underline">
+              <Icon name="whatsapp" class="h-6 w-6 flex-none text-oak-dark" />
+              <span>
+                <span class="block text-step--1 text-graphite-soft">וואטסאפ</span>
+                <span class="block text-step-1 font-semibold group-hover:text-oak-dark">שליחת הודעה</span>
+              </span>
+            </a>
+          </li>
+          <li class="border-b border-rule">
+            <a href={mailHref} class="group flex min-h-16 items-center gap-4 py-3 no-underline">
+              <Icon name="mail" class="h-6 w-6 flex-none text-oak-dark" />
+              <span class="min-w-0">
+                <span class="block text-step--1 text-graphite-soft">מייל</span>
+                <span class="ltr block break-all text-step-1 font-semibold group-hover:text-oak-dark">{BUSINESS.email}</span>
+              </span>
+            </a>
+          </li>
+          <li class="border-b border-rule">
+            <div class="flex min-h-16 items-center gap-4 py-3">
+              <Icon name="pin" class="h-6 w-6 flex-none text-oak-dark" />
+              <span>
+                <span class="block text-step--1 text-graphite-soft">אזור שירות</span>
+                <span class="block text-step-1 font-semibold">{BUSINESS.areaHe}</span>
+                <span class="block text-graphite-soft">שירות בבית הלקוח, בתיאום מראש</span>
+              </span>
+            </div>
+          </li>
+          <li class="border-b border-rule">
+            <div class="flex min-h-16 items-center gap-4 py-3">
+              <Icon name="clock" class="h-6 w-6 flex-none text-oak-dark" />
+              <span>
+                <span class="block text-step--1 text-graphite-soft">זמן מענה</span>
+                <span class="block text-step-1 font-semibold">בדרך כלל {BUSINESS.responseTimeHe}</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { waHref } from '../config';
+
+  const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
+  if (form) {
+    const name = form.querySelector<HTMLInputElement>('#f-name')!;
+    const phone = form.querySelector<HTMLInputElement>('#f-phone')!;
+    const type = form.querySelector<HTMLSelectElement>('#f-type')!;
+    const msg = form.querySelector<HTMLTextAreaElement>('#f-msg')!;
+
+    const setError = (input: HTMLInputElement, bad: boolean) => {
+      input.setAttribute('aria-invalid', String(bad));
+      document.getElementById(`${input.id}-err`)!.classList.toggle('hidden', !bad);
+    };
+    const phoneOk = (v: string) => /^\+?[\d\s\-()]{9,15}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 9;
+
+    name.addEventListener('input', () => name.getAttribute('aria-invalid') === 'true' && setError(name, !name.value.trim()));
+    phone.addEventListener('input', () => phone.getAttribute('aria-invalid') === 'true' && setError(phone, !phoneOk(phone.value)));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameBad = !name.value.trim();
+      const phoneBad = !phoneOk(phone.value);
+      setError(name, nameBad);
+      setError(phone, phoneBad);
+      if (nameBad) return name.focus();
+      if (phoneBad) return phone.focus();
+
+      const lines = [
+        'שלום יואב, הגעתי מהאתר.',
+        `שם: ${name.value.trim()}`,
+        `טלפון: ${phone.value.trim()}`,
+        `סוג העבודה: ${type.value}`,
+      ];
+      if (msg.value.trim()) lines.push('', msg.value.trim());
+      const url = waHref(lines.join('\n'));
+      // (window.open with "noopener" always returns null, so detach the opener manually)
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url;
+    });
+  }
+</script>

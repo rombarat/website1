@@ -1,0 +1,314 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import WorkPicture from '../components/WorkPicture.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { workItems, usedCategories } from '../lib/work';
+
+const items = await Promise.all(
+  workItems.map(async (item) => {
+    const full = await getImage({ src: item.image, width: Math.min(1800, item.image.width), format: 'webp' });
+    return { item, full: full.src };
+  }),
+);
+---
+
+<Base
+  title="עבודות"
+  description="גלריית עבודות של יואב ברוייר: ספריות, ארונות ואחסון, מטבחים, רהיטים מעץ מלא ותיקונים והתקנות בבתים בתל אביב-יפו."
+>
+  <section class="page-x pt-10 pb-6 md:pt-14" aria-labelledby="work-title">
+    <h1 id="work-title" class="text-step-4 md:text-step-5">עבודות</h1>
+    <p class="mt-4 max-w-[52ch] text-step-1 text-graphite-soft">עבודות שבניתי והתקנתי בבתים של לקוחות. לחצו על תמונה כדי לראות אותה בגדול.</p>
+
+    {
+      usedCategories.length > 1 && (
+        <div class="mt-8" role="group" aria-label="סינון לפי סוג עבודה">
+          <ul class="flex flex-wrap gap-2">
+            <li>
+              <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">
+                הכול
+              </button>
+            </li>
+            {usedCategories.map((c) => (
+              <li>
+                <button type="button" class="filter-btn" aria-pressed="false" data-filter={c.id}>
+                  {c.he}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <p class="sr-only" aria-live="polite" data-count></p>
+  </section>
+
+  <section class="page-x pb-16" aria-label="תמונות העבודות">
+    {
+      items.length > 0 ? (
+        <ul class="gallery columns-2 gap-3 md:columns-3 md:gap-4" data-gallery>
+          {items.map(({ item, full }, i) => (
+            <li class="mb-3 break-inside-avoid md:mb-4" data-cat={item.category}>
+              <button
+                type="button"
+                class="group block w-full text-start"
+                data-open={i}
+                data-full={full}
+                data-alt={item.alt}
+                data-cat-label={item.categoryHe}
+                aria-label={`הגדלת תמונה: ${item.alt}`}
+              >
+                <span class="block overflow-hidden bg-graphite/10">
+                  <WorkPicture
+                    item={item}
+                    sizes="(min-width: 1216px) 380px, (min-width: 768px) 31vw, 48vw"
+                    class="block w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </span>
+                <span class="mt-1.5 block text-step--1 font-semibold text-graphite-soft group-hover:text-oak-dark">{item.categoryHe}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="max-w-[52ch] text-graphite-soft">
+          התמונות מתעדכנות. בינתיים אפשר לראות עבודות נוספות{' '}
+          <a class="link" href="https://easy.co.il/page/10149298" target="_blank" rel="noopener">
+            בעמוד של יואב באיזי
+          </a>
+          .
+        </p>
+      )
+    }
+  </section>
+
+  <CtaBand title="ראיתם משהו שמתאים לכם?" text="שלחו לי תמונה של המקום ונבדוק יחד מה אפשר לבנות שם." />
+
+  <dialog class="lightbox" aria-labelledby="lb-caption" data-lightbox>
+    <div class="lb-inner">
+      <div class="lb-bar">
+        <p id="lb-caption" class="lb-caption"><span data-lb-cat class="font-semibold"></span> <span data-lb-pos class="nums text-paper/75"></span></p>
+        <button type="button" class="lb-btn" data-lb-close aria-label="סגירה">
+          <Icon name="close" class="h-6 w-6" />
+        </button>
+      </div>
+      <figure class="lb-figure">
+        <img data-lb-img alt="" class="lb-img" />
+        <figcaption data-lb-alt class="sr-only"></figcaption>
+      </figure>
+      <div class="lb-nav">
+        <button type="button" class="lb-btn" data-lb-prev aria-label="התמונה הקודמת">
+          <Icon name="chevron-start" class="h-6 w-6 rtl:-scale-x-100" />
+        </button>
+        <button type="button" class="lb-btn" data-lb-next aria-label="התמונה הבאה">
+          <Icon name="chevron-end" class="h-6 w-6 rtl:-scale-x-100" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</Base>
+
+<style>
+  .filter-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid var(--color-graphite);
+    border-radius: 2px;
+    font-weight: 600;
+    background: transparent;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--color-paper);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background: var(--color-chalk);
+    border-color: var(--color-chalk);
+    color: var(--color-paper);
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(28, 32, 34, 0.97);
+    color: var(--color-paper);
+  }
+
+  .lightbox::backdrop {
+    background: rgba(28, 32, 34, 0.9);
+  }
+
+  .lightbox[open] {
+    animation: lb-in 180ms ease;
+  }
+
+  .lb-inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    padding: 0.75rem;
+  }
+
+  .lb-bar,
+  .lb-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lb-nav {
+    justify-content: center;
+    gap: 1.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .lb-caption {
+    padding-inline: 0.5rem;
+  }
+
+  .lb-figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .lb-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1.5px solid rgba(242, 243, 242, 0.35);
+    border-radius: 2px;
+    color: var(--color-paper);
+    background: transparent;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .lb-btn:hover {
+    border-color: var(--color-oak);
+    color: var(--color-oak);
+  }
+
+  .lb-btn:focus-visible {
+    outline-color: var(--color-oak);
+  }
+
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const countEl = document.querySelector<HTMLElement>('[data-count]');
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+
+  if (gallery && dialog) {
+    const cells = Array.from(gallery.querySelectorAll<HTMLLIElement>('li[data-cat]'));
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const catEl = dialog.querySelector<HTMLElement>('[data-lb-cat]')!;
+    const posEl = dialog.querySelector<HTMLElement>('[data-lb-pos]')!;
+    const altEl = dialog.querySelector<HTMLElement>('[data-lb-alt]')!;
+    const rtl = document.documentElement.dir === 'rtl';
+    let visible: HTMLButtonElement[] = [];
+    let current = 0;
+    let opener: HTMLElement | null = null;
+
+    // ── Filter ──
+    const applyFilter = (cat: string, announce = true) => {
+      cells.forEach((li) => (li.hidden = cat !== 'all' && li.dataset.cat !== cat));
+      filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+      visible = cells.filter((li) => !li.hidden).map((li) => li.querySelector('button')!);
+      if (announce && countEl) countEl.textContent = `מוצגות ${visible.length} עבודות`;
+      const url = new URL(location.href);
+      if (cat === 'all') url.searchParams.delete('c');
+      else url.searchParams.set('c', cat);
+      history.replaceState(null, '', url);
+    };
+
+    filters.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter!)));
+    const initial = new URL(location.href).searchParams.get('c');
+    applyFilter(initial && filters.some((b) => b.dataset.filter === initial) ? initial : 'all', false);
+
+    // ── Lightbox ──
+    const show = (i: number) => {
+      current = (i + visible.length) % visible.length;
+      const btn = visible[current];
+      img.src = btn.dataset.full!;
+      img.alt = btn.dataset.alt!;
+      altEl.textContent = btn.dataset.alt!;
+      catEl.textContent = btn.dataset.catLabel!;
+      posEl.textContent = `${current + 1} / ${visible.length}`;
+    };
+
+    gallery.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-open]');
+      if (!btn) return;
+      opener = btn;
+      show(visible.indexOf(btn));
+      dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>('[data-lb-close]')!.focus();
+    });
+
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('close', () => opener?.focus());
+
+    // Click on the dark area around the photo closes
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === dialog || t.classList.contains('lb-figure') || t.classList.contains('lb-inner')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        show(current + (rtl ? 1 : -1));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(current + (rtl ? -1 : 1));
+      } else if (e.key === 'Tab') {
+        // Focus trap
+        const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled])'));
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      // Escape is handled natively by <dialog> (fires "close")
+    });
+  }
+</script>

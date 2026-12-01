@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS, mailHref, telHref } from '../config';
+
+// Update this date whenever the statement or the site's accessibility changes.
+const updated = 'דצמבר 2026';
+---
+
+<Base title="הצהרת נגישות" description="הצהרת הנגישות של אתר יואב ברוייר – נגר והנדימן: התאמות הנגישות באתר ודרכי פנייה בנושא נגישות.">
+  <article class="page-x pt-10 pb-8 md:pt-14" aria-labelledby="a11y-title">
+    <h1 id="a11y-title" class="text-step-4 md:text-step-5">הצהרת נגישות</h1>
+    <div class="prose-he mt-8 max-w-[64ch] space-y-10 leading-relaxed">
+      <section>
+        <p>
+          חשוב לנו שכל אחד ואחת יוכלו להשתמש באתר בנוחות. האתר נבנה במטרה לעמוד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, בהתאם לתקן הישראלי ת״י 5568 ולהנחיות WCAG 2.1 ברמה AA.
+        </p>
+      </section>
+
+      <section aria-labelledby="a11y-done">
+        <h2 id="a11y-done" class="text-step-2">מה נעשה באתר</h2>
+        <ul class="mt-4 list-disc space-y-2 ps-6">
+          <li>מבנה כותרות ותגיות ברור, שמאפשר ניווט עם קורא מסך.</li>
+          <li>ניווט מלא במקלדת, עם סימון מודגש של הרכיב שבפוקוס וקישור ״דלג לתוכן הראשי״.</li>
+          <li>ניגודיות צבעים של 4.5:1 לפחות בטקסט.</li>
+          <li>טקסט חלופי לכל תמונה.</li>
+          <li>גלריית תמונות שאפשר להפעיל במקלדת: חיצים למעבר בין תמונות ו-Esc לסגירה.</li>
+          <li>תוויות לכל שדות הטופס והודעות שגיאה ברורות.</li>
+          <li>התאמה למסכים בכל הגדלים ותמיכה בהגדלת טקסט בדפדפן עד 200%.</li>
+          <li>כיבוד הגדרת ״הפחתת תנועה״ של מערכת ההפעלה: האנימציה היחידה באתר מושבתת.</li>
+          <li>הצהרת שפה וכיווניות לכל עמוד, כולל העמוד באנגלית.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="a11y-limits">
+        <h2 id="a11y-limits" class="text-step-2">מגבלות ידועות</h2>
+        <p class="mt-4">
+          כפתורי הוואטסאפ והטופס פותחים את אפליקציית וואטסאפ או את WhatsApp Web, שהנגישות שלהם באחריות החברה המפעילה. מי שמעדיף יכול ליצור קשר בטלפון או במייל.
+        </p>
+      </section>
+
+      <section aria-labelledby="a11y-contact">
+        <h2 id="a11y-contact" class="text-step-2">פנייה בנושא נגישות</h2>
+        <p class="mt-4">נתקלתם בבעיה או בקושי באתר? נשמח לשמוע ולתקן. אפשר לפנות ליואב ברוייר:</p>
+        <ul class="mt-3 space-y-1">
+          <li>טלפון: <a class="link ltr nums" href={telHref}>{BUSINESS.phoneDisplay}</a></li>
+          <li>מייל: <a class="link ltr" href={mailHref}>{BUSINESS.email}</a></li>
+        </ul>
+        <p class="mt-4">כדי שנוכל לטפל בפנייה, כתבו באיזה עמוד הייתה הבעיה ומה קרה.</p>
+      </section>
+
+      <p class="text-step--1 text-graphite-soft">ההצהרה עודכנה לאחרונה: {updated}</p>
+    </div>
+  </article>
+</Base>

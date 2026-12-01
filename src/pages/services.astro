@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkPicture from '../components/WorkPicture.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES } from '../data/services';
+import { coverFor } from '../lib/work';
+
+const blocks = SERVICES.map((s) => ({
+  ...s,
+  cover: s.categories.map(coverFor).find(Boolean),
+}));
+---
+
+<Base
+  title="שירותים"
+  description="ספריות ואחסון בהתאמה, נגרות מטבחים, רהיטי עץ מלא ועבודות הנדימן ותיקונים בתל אביב-יפו. מדידה בבית ובתיאום מראש."
+>
+  <section class="page-x pt-10 pb-4 md:pt-14" aria-labelledby="services-title">
+    <h1 id="services-title" class="text-step-4 md:text-step-5">שירותים</h1>
+    <p class="mt-4 max-w-[52ch] text-step-1 text-graphite-soft">
+      נגרות ועבודות בית בהתאמה אישית. כל עבודה מתחילה במדידה אצלכם בבית ונבנית לפי החלל, לפי השימוש ולפי מה שחשוב לכם.
+    </p>
+    <nav aria-label="קפיצה לשירות" class="mt-8">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        {
+          blocks.map((s) => (
+            <li>
+              <a href={`#${s.id}`} class="link inline-flex min-h-11 items-center font-semibold">
+                {s.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+
+  {
+    blocks.map((s, i) => (
+      <section id={s.id} class="page-x scroll-mt-24 pt-14" aria-labelledby={`${s.id}-title`}>
+        <div class="dim-rule" />
+        <div
+          class:list={[
+            'grid items-start gap-8 pt-12 md:gap-12',
+            s.cover ? 'md:grid-cols-2' : 'md:grid-cols-[minmax(0,1fr)]',
+          ]}
+        >
+          <div class:list={[s.cover && i % 2 === 1 && 'md:order-2']}>
+            <h2 id={`${s.id}-title`} class="text-step-3 md:text-step-4">
+              {s.title}
+            </h2>
+            <p class="mt-4 max-w-[46ch] text-step-1 leading-relaxed">{s.lead}</p>
+            <ul class="mt-6 max-w-[46ch] border-t border-graphite">
+              {s.points.map((p) => (
+                <li class="border-b border-rule py-3 text-graphite-soft">{p}</li>
+              ))}
+            </ul>
+          </div>
+          {s.cover && (
+            <figure class:list={[i % 2 === 1 && 'md:order-1']}>
+              <a href={`/work?c=${s.cover.category}`} class="group block">
+                <span class="block overflow-hidden bg-graphite/10">
+                  <WorkPicture
+                    item={s.cover}
+                    sizes="(min-width: 1216px) 560px, (min-width: 768px) 46vw, 100vw"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </span>
+                <figcaption class="mt-2 text-step--1 font-semibold text-graphite-soft group-hover:text-oak-dark">
+                  עוד עבודות: {s.cover.categoryHe}
+                </figcaption>
+              </a>
+            </figure>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <div class="pt-8">
+    <Steps />
+  </div>
+  <CtaBand />
+</Base>

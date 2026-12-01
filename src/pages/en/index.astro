@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import WorkPicture from '../../components/WorkPicture.astro';
+import { BUSINESS, mailHref, telHref, waHref, WA_DEFAULT_EN } from '../../config';
+import { featuredItems, heroItem } from '../../lib/work';
+
+const services = [
+  { title: 'Bookshelves & storage', text: 'Bookshelves, cabinets, niches and storage built to the measurements of your wall and room.' },
+  { title: 'Kitchen carpentry', text: 'Cabinets, shelving, additions and changes, fitted to your existing kitchen.' },
+  { title: 'Solid wood furniture', text: 'Furniture and home pieces in solid wood, made to measure with a clean finish.' },
+  { title: 'Handyman & repairs', text: 'Installations, repairs and the small improvements that add up around the home.' },
+];
+const steps = [
+  { title: 'Chat', text: 'Tell me what you need on WhatsApp or by phone. A photo of the space helps.' },
+  { title: 'Measure at home', text: 'I come by at a time that suits you, measure, and hear what matters to you.' },
+  { title: 'Quote', text: 'You get a quote based on the measurements, materials and finish we chose.' },
+  { title: 'Build & install', text: 'I build the piece and install it in your home, down to the last detail.' },
+];
+const gallery = featuredItems.slice(0, 3);
+---
+
+<Base
+  lang="en"
+  title="Carpenter & Handyman in Tel Aviv"
+  description="Yoav Breuer, carpenter and handyman in Tel Aviv-Yafo. Custom bookshelves, storage, kitchen carpentry, solid wood furniture and home repairs. Service in English."
+>
+  <section class="page-x pt-10 pb-16 md:pt-14" aria-labelledby="en-title">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-14">
+      <div>
+        <h1 id="en-title" class="max-w-[16ch] text-step-4 md:text-step-5">Custom carpentry, made to fit your home</h1>
+        <p class="mt-5 max-w-[46ch] text-step-1 text-graphite-soft">
+          Custom carpentry and home installations with a clean, thoughtful finish. Reliable, practical, and made to fit your space.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={waHref(WA_DEFAULT_EN)} target="_blank" rel="noopener" class="btn btn-primary">
+            <Icon name="whatsapp" />
+            Message me on WhatsApp
+          </a>
+          <a href="/work" class="btn btn-outline">See the work</a>
+        </div>
+        <p class="mt-5 text-step--1 text-graphite-soft">Based in Tel Aviv-Yafo. I work at your home, by appointment, in English or Hebrew.</p>
+      </div>
+      {
+        heroItem && (
+          <WorkPicture
+            item={heroItem}
+            alt={heroItem.altEn ?? heroItem.categoryEn}
+            eager
+            sizes="(min-width: 1216px) 580px, (min-width: 1024px) 48vw, 100vw"
+            class="block aspect-[5/4] w-full object-cover"
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="page-x py-12" aria-labelledby="en-about">
+    <div class="dim-rule"></div>
+    <div class="grid gap-8 pt-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+      <h2 id="en-about" class="text-step-3 md:text-step-4">What I do</h2>
+      <div>
+        <p class="max-w-[58ch] text-step-1 leading-relaxed">
+          From custom furniture and storage solutions to everyday home improvements, each project is approached with care, precision, and attention to detail.
+        </p>
+        <ul class="mt-8 border-t border-graphite">
+          {
+            services.map((s) => (
+              <li class="grid gap-1 border-b border-rule py-5 sm:grid-cols-[14rem_1fr] sm:items-baseline sm:gap-6">
+                <h3 class="text-step-2">{s.title}</h3>
+                <p class="text-graphite-soft">{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    gallery.length > 0 && (
+      <section class="page-x py-12" aria-labelledby="en-work">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="en-work" class="text-step-3 md:text-step-4">Recent work</h2>
+          <a href="/work" class="link inline-flex min-h-11 items-center font-semibold">Full gallery (Hebrew)</a>
+        </div>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+          {gallery.map((item) => (
+            <li>
+              <WorkPicture item={item} alt={item.altEn ?? item.categoryEn} sizes="(min-width: 1216px) 380px, (min-width: 640px) 32vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+              <p class="mt-2 text-step--1 font-semibold text-graphite-soft">{item.categoryEn}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="on-dark mt-8 bg-graphite text-paper" aria-labelledby="en-reviews">
+    <div class="page-x grid gap-10 py-16 md:grid-cols-[auto_1fr] md:items-center md:gap-16">
+      <div>
+        <h2 id="en-reviews" class="sr-only">Customer reviews</h2>
+        <p class="font-display text-[5.5rem] leading-none text-oak nums md:text-[7rem]">{BUSINESS.easyRating}</p>
+        <p class="mt-3 font-semibold">Average rating on Easy</p>
+        <p class="text-paper/80"><span class="nums">{BUSINESS.easyReviews}</span> customer reviews</p>
+      </div>
+      <figure class="md:border-s md:border-paper/20 md:ps-16">
+        <blockquote>
+          <p class="font-display text-step-3 leading-snug">“Efficient, professional, honest, very pleasant and service-minded. A perfect craftsman. A perfect bookcase!”</p>
+        </blockquote>
+        <figcaption class="mt-5 text-paper/85">Yuval A., review on Easy (translated from Hebrew)</figcaption>
+        <a href={BUSINESS.easyUrl} target="_blank" rel="noopener" class="link mt-6 inline-flex min-h-11 items-center">All reviews on Easy</a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="page-x py-20" aria-labelledby="en-steps">
+    <h2 id="en-steps" class="text-step-3 md:text-step-4">How it works</h2>
+    <ol class="mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+      {
+        steps.map((s, i) => (
+          <li class="border-t border-oak-dark pt-4">
+            <span class="font-display text-step-3 text-oak-dark nums" aria-hidden="true">{i + 1}</span>
+            <h3 class="mt-2 text-step-2">{s.title}</h3>
+            <p class="mt-2 max-w-[30ch] text-graphite-soft">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="page-x" aria-labelledby="en-contact">
+    <div class="dim-rule"></div>
+    <div class="grid gap-8 pt-12 md:grid-cols-2 md:items-start">
+      <div>
+        <h2 id="en-contact" class="text-step-3 md:text-step-4">Get in touch</h2>
+        <p class="mt-3 max-w-[44ch] text-step-1 text-graphite-soft">Send a photo of the space and a few words about what you need, and we'll set a time to measure.</p>
+        <a href={waHref(WA_DEFAULT_EN)} target="_blank" rel="noopener" class="btn btn-primary mt-6">
+          <Icon name="whatsapp" />
+          Message me on WhatsApp
+        </a>
+      </div>
+      <ul class="border-t border-graphite">
+        <li class="border-b border-rule">
+          <a href={telHref} class="flex min-h-14 items-center gap-3 py-2 font-semibold no-underline hover:text-oak-dark">
+            <Icon name="phone" class="h-5 w-5 text-oak-dark" />
+            <span class="nums">{BUSINESS.phoneIntl.replace('+972', '+972 ').replace(/(\d{2})(\d{3})(\d{4})$/, '$1-$2-$3')}</span>
+          </a>
+        </li>
+        <li class="border-b border-rule">
+          <a href={mailHref} class="flex min-h-14 items-center gap-3 py-2 font-semibold no-underline hover:text-oak-dark">
+            <Icon name="mail" class="h-5 w-5 text-oak-dark" />
+            <span class="break-all">{BUSINESS.email}</span>
+          </a>
+        </li>
+        <li class="flex min-h-14 items-center gap-3 border-b border-rule py-2">
+          <Icon name="pin" class="h-5 w-5 flex-none text-oak-dark" />
+          {BUSINESS.serviceAreaEn}
+        </li>
+        <li class="flex min-h-14 items-center gap-3 border-b border-rule py-2">
+          <Icon name="clock" class="h-5 w-5 flex-none text-oak-dark" />
+          Usually replies within {BUSINESS.responseTimeEn}
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

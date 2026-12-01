@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkPicture from '../components/WorkPicture.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { BUSINESS } from '../config';
+import { coverFor, workItems } from '../lib/work';
+
+// TODO: ask Yoav for a photo of himself or of him at work, and use it here instead of a work photo.
+// TODO: ask Yoav whether to mention years of experience, training or the workshop — do not invent these.
+const photo = coverFor('furniture') ?? coverFor('libraries') ?? workItems[0];
+---
+
+<Base
+  title="אודות"
+  description="יואב ברוייר, נגר והנדימן בתל אביב-יפו. נגרות ועבודות בית בהתאמה אישית, עם גימור נקי ותשומת לב לפרטים. שירות גם באנגלית."
+>
+  <section class="page-x pt-10 pb-16 md:pt-14" aria-labelledby="about-title">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <div>
+        <h1 id="about-title" class="text-step-4 md:text-step-5">נעים להכיר, אני יואב</h1>
+        <div class="prose-he mt-8 max-w-[58ch] text-step-1 leading-relaxed">
+          <p>אני נגר והנדימן בתל אביב-יפו. אני עושה נגרות ועבודות בית בהתאמה אישית: מרהיטים ופתרונות אחסון שנבנים לפי מידה, ועד שיפורים קטנים לבית.</p>
+          <p>
+            מה שחשוב לי בכל עבודה הוא גימור נקי ותשומת לב לפרטים. אני מגיע אליכם הביתה, מודד, שומע מה אתם צריכים, ובונה משהו שמתאים בדיוק למקום שלו. כל עבודה נעשית בקפדנות ובמחשבה, גם כשמדובר בתיקון קטן.
+          </p>
+          <p>אני משתדל שהשירות יהיה אמין, נעים ומדויק, מהשיחה הראשונה ועד שהעבודה מותקנת. אפשר לדבר איתי גם באנגלית.</p>
+        </div>
+
+        <dl class="mt-10 grid max-w-[40rem] border-t border-graphite sm:grid-cols-2">
+          <div class="border-b border-rule py-4 sm:pe-6">
+            <dt class="text-step--1 text-graphite-soft">אזור שירות</dt>
+            <dd class="mt-1 font-semibold">{BUSINESS.areaHe}</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="text-step--1 text-graphite-soft">איך עובדים</dt>
+            <dd class="mt-1 font-semibold">בבית הלקוח, בתיאום מראש</dd>
+          </div>
+          <div class="border-b border-rule py-4 sm:pe-6">
+            <dt class="text-step--1 text-graphite-soft">שפות</dt>
+            <dd class="mt-1 font-semibold">עברית ואנגלית</dd>
+          </div>
+          <div class="border-b border-rule py-4">
+            <dt class="text-step--1 text-graphite-soft">ציון באיזי</dt>
+            <dd class="mt-1 font-semibold"><span class="nums">{BUSINESS.easyRating}</span>, מתוך <span class="nums">{BUSINESS.easyReviews}</span> ביקורות</dd>
+          </div>
+        </dl>
+      </div>
+
+      {
+        photo && (
+          <figure class="lg:pt-4">
+            <WorkPicture item={photo} sizes="(min-width: 1216px) 460px, (min-width: 1024px) 38vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+            <figcaption class="mt-2 text-step--1 font-semibold text-graphite-soft">{photo.categoryHe}, מתוך העבודות של יואב</figcaption>
+          </figure>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand title="רוצים לספר לי על העבודה?" text="שלחו הודעה עם כמה מילים ותמונה של המקום, ואחזור אליכם." />
+</Base>
