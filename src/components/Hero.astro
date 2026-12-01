@@ -1,11 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import WorkPicture from './WorkPicture.astro';
-import { heroItem } from '../lib/work';
-import { HERO_DIMENSIONS } from '../data/work';
+import { heroItem, heroDimensions } from '../lib/work';
 import { waHref, WA_DEFAULT_HE, BUSINESS } from '../config';
 
-const { widthCm, heightCm } = HERO_DIMENSIONS;
+const { widthCm, heightCm } = heroDimensions;
 ---
 
 <section class="page-x pt-5 pb-12 md:pt-14 md:pb-24" aria-labelledby="hero-title">

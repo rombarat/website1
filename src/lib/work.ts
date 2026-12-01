@@ -1,10 +1,14 @@
 import type { ImageMetadata } from 'astro';
-import { WORK, CATEGORIES, type Category, type WorkEntry } from '../data/work';
+import { WORK, CATEGORIES, HERO_DIMENSIONS, type Category, type WorkEntry } from '../data/work';
+import { STOCK, STOCK_HERO_DIMENSIONS } from '../data/stock';
 
 const files = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/work/*.{jpg,jpeg,png,webp}',
   { eager: true },
 );
+const stockFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/stock/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+});
 
 export interface WorkItem extends WorkEntry {
   category: Category;
@@ -13,19 +17,32 @@ export interface WorkItem extends WorkEntry {
   categoryEn: string;
 }
 
-function resolve(entry: WorkEntry): WorkItem | null {
-  const mod = files[`../assets/work/${entry.file}`];
+function resolve(entry: WorkEntry, dir: 'work' | 'stock' = 'work'): WorkItem | null {
+  const mod = (dir === 'work' ? files : stockFiles)[`../assets/${dir}/${entry.file}`];
   if (!mod || !entry.category || !entry.alt.trim()) return null;
   const cat = CATEGORIES.find((c) => c.id === entry.category)!;
   return { ...entry, category: entry.category, image: mod.default, categoryHe: cat.he, categoryEn: cat.en };
 }
 
-/** Every photo that is present and fully described, in list order. */
-export const workItems: WorkItem[] = WORK.map(resolve).filter((x): x is WorkItem => x !== null);
+const realItems = WORK.map((e) => resolve(e)).filter((x): x is WorkItem => x !== null);
 
-const skipped = WORK.length - workItems.length;
-if (skipped > 0 && import.meta.env.DEV) {
-  console.warn(`[work] ${skipped} photo(s) hidden: missing file, category or alt text (see src/data/work.ts).`);
+/**
+ * True while no real photo of Yoav's is described yet: the site then shows the
+ * temporary stock photos from src/data/stock.ts. Replace before going live.
+ */
+export const usingStock = realItems.length === 0;
+
+/** Every photo that is present and fully described, in list order. */
+export const workItems: WorkItem[] = usingStock
+  ? STOCK.map((e) => resolve(e, 'stock')).filter((x): x is WorkItem => x !== null)
+  : realItems;
+
+export const heroDimensions = usingStock ? STOCK_HERO_DIMENSIONS : HERO_DIMENSIONS;
+
+if (usingStock) {
+  console.warn('[work] Showing TEMPORARY stock photos — add Yoav\'s real photos in src/data/work.ts before going live.');
+} else if (realItems.length < WORK.length && import.meta.env.DEV) {
+  console.warn(`[work] ${WORK.length - realItems.length} photo(s) hidden: missing file, category or alt text (see src/data/work.ts).`);
 }
 
 /** Largest usable photo, preferring the one marked as hero. */
