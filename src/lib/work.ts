@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import { WORK, CATEGORIES, HERO_DIMENSIONS, type Category, type WorkEntry } from '../data/work';
-import { STOCK, STOCK_HERO_DIMENSIONS } from '../data/stock';
+import { WORK, CATEGORIES, type Category, type WorkEntry } from '../data/work';
+import { STOCK } from '../data/stock';
 
 const files = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/work/*.{jpg,jpeg,png,webp}',
@@ -36,8 +36,6 @@ export const usingStock = realItems.length === 0;
 export const workItems: WorkItem[] = usingStock
   ? STOCK.map((e) => resolve(e, 'stock')).filter((x): x is WorkItem => x !== null)
   : realItems;
-
-export const heroDimensions = usingStock ? STOCK_HERO_DIMENSIONS : HERO_DIMENSIONS;
 
 if (usingStock) {
   console.warn('[work] Showing TEMPORARY stock photos — add Yoav\'s real photos in src/data/work.ts before going live.');

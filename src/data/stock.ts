@@ -22,5 +22,3 @@ export const STOCK: WorkEntry[] = [
   { file: 'cat-home.jpg', category: 'furniture', alt: 'שולחן אוכל מעץ עם כיסאות כהים בחדר אוכל מואר', altEn: 'Wooden dining table with dark chairs in a bright dining room' },
 ];
 
-/** Dimension overlay for the stock hero photo (illustrative only). */
-export const STOCK_HERO_DIMENSIONS = { widthCm: 320, heightCm: 260 };

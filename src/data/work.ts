@@ -60,8 +60,3 @@ export const WORK: WorkEntry[] = [
   { file: '10149298_1744109822400_0.png', category: null, alt: '' },
 ];
 
-/**
- * Hero dimension overlay, in cm, drawn over the hero photo.
- * TODO: replace with the real measurements of the hero piece (ask Yoav).
- */
-export const HERO_DIMENSIONS = { widthCm: 240, heightCm: 260 };
