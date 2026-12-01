@@ -1,0 +1,22 @@
+---
+import { BUSINESS } from '../config';
+import { REVIEW } from '../data/services';
+---
+
+<section class="on-dark bg-graphite text-paper" aria-labelledby="reviews-title">
+  <div class="page-x grid gap-10 py-16 md:grid-cols-[auto_1fr] md:items-center md:gap-16 md:py-20">
+    <div>
+      <h2 id="reviews-title" class="sr-only">ביקורות לקוחות</h2>
+      <p class="font-display text-[5.5rem] leading-none text-oak nums md:text-[7rem]">{BUSINESS.easyRating}</p>
+      <p class="mt-3 font-semibold">ציון ממוצע באיזי</p>
+      <p class="text-paper/80"><span class="nums">{BUSINESS.easyReviews}</span> ביקורות של לקוחות</p>
+    </div>
+    <figure class="md:border-s md:border-paper/20 md:ps-16">
+      <blockquote>
+        <p class="font-display text-step-3 leading-snug md:text-step-4">״{REVIEW.quote}״</p>
+      </blockquote>
+      <figcaption class="mt-5 text-paper/85">{REVIEW.author}, ביקורת באיזי</figcaption>
+      <a href={BUSINESS.easyUrl} target="_blank" rel="noopener" class="link mt-6 inline-flex min-h-11 items-center">לכל הביקורות באיזי</a>
+    </figure>
+  </div>
+</section>

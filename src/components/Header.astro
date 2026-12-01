@@ -1,0 +1,125 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { BUSINESS, NAV_HE, telHref, waHref, WA_DEFAULT_HE, WA_DEFAULT_EN } from '../config';
+
+interface Props {
+  lang: 'he' | 'en';
+}
+const { lang } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHe = lang === 'he';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-40 border-b border-rule/70 bg-concrete/95 backdrop-blur-sm">
+  <div class="page-x flex h-16 items-center gap-4 md:h-[4.5rem]">
+    <a href={isHe ? '/' : '/en'} class="flex items-center gap-2.5 no-underline" aria-label={isHe ? `${BUSINESS.fullNameHe}, לעמוד הבית` : `${BUSINESS.nameEn}, home`}>
+      <Logo class="h-8 w-8 flex-none text-oak-dark" />
+      <span class="leading-tight">
+        <span class="block font-display text-[1.3rem]">{isHe ? BUSINESS.nameHe : BUSINESS.nameEn}</span>
+        <span class="block text-step--1 text-graphite-soft">{isHe ? BUSINESS.titleHe : BUSINESS.titleEn}</span>
+      </span>
+    </a>
+
+    {
+      isHe ? (
+        <nav aria-label="ניווט ראשי" class="ms-auto hidden lg:block">
+          <ul class="flex items-center gap-1">
+            {NAV_HE.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                  class="relative inline-flex min-h-11 items-center px-3 font-semibold no-underline transition-colors duration-150 hover:text-oak-dark aria-[current=page]:text-oak-dark aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-1.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-oak-dark"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : (
+        <a href="/" lang="he" class="ms-auto inline-flex min-h-11 items-center px-2 font-semibold underline-offset-4 hover:underline">
+          עברית
+        </a>
+      )
+    }
+
+    <div class:list={['flex items-center gap-2', isHe && 'ms-auto lg:ms-4']}>
+      <a
+        href={telHref}
+        class="hidden min-h-11 items-center gap-2 px-2 font-semibold no-underline transition-colors duration-150 hover:text-oak-dark md:inline-flex"
+      >
+        <Icon name="phone" class="h-5 w-5" />
+        <span class="ltr nums">{BUSINESS.phoneDisplay}</span>
+      </a>
+      <a href={waHref(isHe ? WA_DEFAULT_HE : WA_DEFAULT_EN)} class="btn btn-primary hidden !min-h-11 !px-4 sm:inline-flex" target="_blank" rel="noopener">
+        <Icon name="whatsapp" />
+        {isHe ? 'וואטסאפ' : 'WhatsApp'}
+      </a>
+      {
+        isHe && (
+          <button
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border-2 border-graphite lg:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            data-nav-toggle
+          >
+            <span class="sr-only" data-nav-label>
+              פתיחת תפריט
+            </span>
+            <Icon name="menu" class="h-5 w-5" />
+          </button>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    isHe && (
+      <nav id="mobile-nav" aria-label="ניווט ראשי" class="hidden border-t border-rule/70 bg-concrete lg:hidden" data-nav-panel>
+        <ul class="page-x py-2">
+          {NAV_HE.map((item) => (
+            <li class="border-b border-rule/50 last:border-0">
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="flex min-h-12 items-center text-step-1 font-semibold no-underline aria-[current=page]:text-oak-dark"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li class="pt-3 pb-2">
+            <a href={telHref} class="flex min-h-12 items-center gap-2 font-semibold no-underline">
+              <Icon name="phone" class="h-5 w-5" />
+              <span class="ltr nums">{BUSINESS.phoneDisplay}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    )
+  }
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+  const label = document.querySelector<HTMLElement>('[data-nav-label]');
+  if (toggle && panel) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('hidden', !open);
+      if (label) label.textContent = open ? 'סגירת תפריט' : 'פתיחת תפריט';
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

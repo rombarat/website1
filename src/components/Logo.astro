@@ -1,0 +1,15 @@
+---
+/**
+ * Mark: a carpenter's square with measurement ticks.
+ * TODO: if Yoav has a real logo (the PNG on easy.co.il may be one), replace this mark with it.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = 'h-8 w-8' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+  <path d="M5 3v24h24" stroke="currentColor" stroke-width="5" stroke-linecap="square" />
+  <path d="M5 9h3M5 14h4M5 19h3M12 27v-3M17 27v-4M22 27v-3" stroke="#24292c" stroke-width="1.5" />
+</svg>

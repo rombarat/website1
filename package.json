@@ -1,0 +1,21 @@
+{
+  "name": "yoav-breuer-carpentry",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/ibm-plex-sans-hebrew": "^5.3.0",
+    "@fontsource/secular-one": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}

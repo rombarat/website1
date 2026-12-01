@@ -1,0 +1,65 @@
+---
+import { STEPS } from '../data/services';
+---
+
+<section class="page-x py-20" aria-labelledby="steps-title">
+  <h2 id="steps-title" class="text-step-3 md:text-step-4">איך זה עובד</h2>
+  <ol class="steps mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+    {
+      STEPS.map((s, i) => (
+        <li class="step relative">
+          <span class="step-num font-display text-step-3 text-oak-dark nums" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-3 text-step-2">{s.title}</h3>
+          <p class="mt-2 max-w-[30ch] text-graphite-soft">{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  /* One measurement line runs through the four steps */
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    height: 3rem;
+    background: var(--color-concrete);
+    position: relative;
+    z-index: 1;
+    padding-inline-end: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .steps {
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      inset-inline: 0;
+      height: 1px;
+      background: var(--color-oak-dark);
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      top: calc(1.5rem - 6px);
+      inset-inline-start: 0;
+      width: 1px;
+      height: 13px;
+      background: var(--color-oak-dark);
+    }
+    .step:last-child::after {
+      content: '';
+      position: absolute;
+      top: calc(1.5rem - 6px);
+      inset-inline-end: 0;
+      width: 1px;
+      height: 13px;
+      background: var(--color-oak-dark);
+    }
+  }
+</style>

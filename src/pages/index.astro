@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import ReviewBand from '../components/ReviewBand.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { TRADES } from '../data/services';
+import { BUSINESS } from '../config';
+---
+
+<Base
+  title={`${BUSINESS.fullNameHe} | נגרות בהתאמה אישית בתל אביב`}
+  description="נגר והנדימן בתל אביב-יפו: ספריות, ארונות ואחסון בהתאמה, נגרות מטבחים, רהיטים מעץ מלא ותיקונים לבית. ציון 8.9 באיזי. שירות גם באנגלית."
+>
+  <Hero />
+
+  <section class="page-x py-16" aria-labelledby="trades-title">
+    <div class="dim-rule"></div>
+    <div class="grid gap-8 pt-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+      <div>
+        <h2 id="trades-title" class="text-step-3 md:text-step-4">מה אני עושה</h2>
+        <p class="mt-4 max-w-[36ch] text-graphite-soft">
+          מרהיטים ופתרונות אחסון בהתאמה אישית ועד שיפורים קטנים לבית. כל עבודה נעשית בקפדנות ובתשומת לב לפרטים הקטנים.
+        </p>
+      </div>
+      <ul class="border-t border-graphite">
+        {
+          TRADES.map((t) => (
+            <li class="border-b border-rule">
+              <a href={t.href} class="group grid gap-1 py-5 no-underline sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-6">
+                <span class="font-display text-step-2 transition-colors duration-150 group-hover:text-oak-dark">{t.title}</span>
+                <span class="text-graphite-soft">{t.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FeaturedWork />
+  <ReviewBand />
+  <Steps />
+  <CtaBand />
+</Base>

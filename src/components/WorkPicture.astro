@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import type { WorkItem } from '../lib/work';
+
+interface Props {
+  item: WorkItem;
+  sizes: string;
+  class?: string;
+  /** Load eagerly (only for above-the-fold images). */
+  eager?: boolean;
+  alt?: string;
+}
+const { item, sizes, class: className = '', eager = false, alt } = Astro.props;
+const max = item.image.width;
+const widths = [360, 540, 720, 960, 1280, 1600].filter((w) => w < max).concat(max > 1600 ? [] : [max]);
+---
+
+<Picture
+  src={item.image}
+  alt={alt ?? item.alt}
+  formats={['webp']}
+  fallbackFormat="jpg"
+  widths={widths}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={className}
+/>

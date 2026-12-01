@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { BUSINESS, CREDIT, FACEBOOK_URL, INSTAGRAM_URL, NAV_HE, mailHref, telHref, waHref, WA_DEFAULT_HE, WA_DEFAULT_EN } from '../config';
+
+interface Props {
+  lang: 'he' | 'en';
+}
+const { lang } = Astro.props;
+const isHe = lang === 'he';
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark mt-24 bg-graphite text-paper">
+  <div class="page-x grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <Logo class="h-8 w-8 text-oak" />
+        <p class="font-display text-step-2 leading-none">{isHe ? BUSINESS.fullNameHe : `${BUSINESS.nameEn}, ${BUSINESS.titleEn}`}</p>
+      </div>
+      <p class="mt-4 max-w-[34ch] text-paper/85">
+        {isHe ? 'נגרות ועבודות בית בהתאמה אישית, עם גימור נקי ותשומת לב לפרטים.' : 'Custom carpentry and home installations with a clean, thoughtful finish.'}
+      </p>
+      {
+        (FACEBOOK_URL || INSTAGRAM_URL) && (
+          <ul class="mt-5 flex gap-2">
+            {FACEBOOK_URL && (
+              <li>
+                <a href={FACEBOOK_URL} target="_blank" rel="noopener" class="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-paper/30 transition-colors duration-150 hover:border-oak hover:text-oak">
+                  <Icon name="facebook" label="Facebook" />
+                </a>
+              </li>
+            )}
+            {INSTAGRAM_URL && (
+              <li>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-paper/30 transition-colors duration-150 hover:border-oak hover:text-oak">
+                  <Icon name="instagram" label="Instagram" />
+                </a>
+              </li>
+            )}
+          </ul>
+        )
+      }
+    </div>
+
+    <div>
+      <h2 class="font-sans text-step-0 font-semibold text-oak">{isHe ? 'יצירת קשר' : 'Contact'}</h2>
+      <ul class="mt-3 space-y-1">
+        <li>
+          <a href={telHref} class="inline-flex min-h-11 items-center gap-2.5 no-underline hover:text-oak">
+            <Icon name="phone" class="h-5 w-5 text-oak" />
+            <span class="ltr nums">{BUSINESS.phoneDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a href={waHref(isHe ? WA_DEFAULT_HE : WA_DEFAULT_EN)} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2.5 no-underline hover:text-oak">
+            <Icon name="whatsapp" class="h-5 w-5 text-oak" />
+            {isHe ? 'וואטסאפ' : 'WhatsApp'}
+          </a>
+        </li>
+        <li>
+          <a href={mailHref} class="inline-flex min-h-11 items-center gap-2.5 no-underline hover:text-oak">
+            <Icon name="mail" class="h-5 w-5 text-oak" />
+            <span class="ltr break-all">{BUSINESS.email}</span>
+          </a>
+        </li>
+        <li class="flex min-h-11 items-center gap-2.5">
+          <Icon name="pin" class="h-5 w-5 flex-none text-oak" />
+          {isHe ? BUSINESS.serviceAreaHe : BUSINESS.serviceAreaEn}
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-step-0 font-semibold text-oak">{isHe ? 'באתר' : 'On this site'}</h2>
+      <ul class="mt-3 grid grid-cols-2 gap-x-4 md:grid-cols-1">
+        {
+          isHe ? (
+            <>
+              <li><a href="/" class="inline-flex min-h-11 items-center no-underline hover:text-oak">בית</a></li>
+              {NAV_HE.map((n) => (
+                <li><a href={n.href} class="inline-flex min-h-11 items-center no-underline hover:text-oak">{n.label}</a></li>
+              ))}
+              <li><a href="/en" lang="en" class="inline-flex min-h-11 items-center no-underline hover:text-oak">English</a></li>
+              <li><a href="/accessibility" class="inline-flex min-h-11 items-center no-underline hover:text-oak">הצהרת נגישות</a></li>
+            </>
+          ) : (
+            <>
+              <li><a href="/en" class="inline-flex min-h-11 items-center no-underline hover:text-oak">English page</a></li>
+              <li><a href="/" lang="he" class="inline-flex min-h-11 items-center no-underline hover:text-oak">עברית</a></li>
+              <li><a href="/work" class="inline-flex min-h-11 items-center no-underline hover:text-oak">Work gallery</a></li>
+              <li><a href="/accessibility" class="inline-flex min-h-11 items-center no-underline hover:text-oak">Accessibility (Hebrew)</a></li>
+            </>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-paper/15">
+    <div class="page-x flex flex-col gap-1 py-5 text-step--1 text-paper/75 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span class="nums">{year}</span> {isHe ? BUSINESS.fullNameHe : BUSINESS.nameEn}</p>
+      <p lang="he" dir="rtl">
+        <a href={CREDIT.url} target="_blank" rel="noopener" class="underline-offset-4 hover:text-oak hover:underline">{CREDIT.label}</a>
+      </p>
+    </div>
+  </div>
+</footer>
