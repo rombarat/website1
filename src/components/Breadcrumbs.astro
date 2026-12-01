@@ -1,0 +1,44 @@
+---
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const site = Astro.site ?? new URL('http://localhost:4321');
+const all = [{ label: 'בית', href: '/' }, ...items];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.label,
+    ...(it.href ? { item: new URL(it.href, site).href } : {}),
+  })),
+};
+---
+
+<nav aria-label="מיקום באתר" class="page-x pt-6 md:pt-8">
+  <ol class="flex flex-wrap items-center gap-x-2 text-step--1 text-graphite-soft">
+    {
+      all.map((it, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && (
+            <span aria-hidden="true" class="text-rule">
+              /
+            </span>
+          )}
+          {it.href && i < all.length - 1 ? (
+            <a href={it.href} class="inline-flex min-h-11 items-center underline-offset-4 hover:text-oak-dark hover:underline">
+              {it.label}
+            </a>
+          ) : (
+            <span aria-current="page" class="inline-flex min-h-11 items-center font-semibold text-graphite">
+              {it.label}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WorkPicture from '../components/WorkPicture.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { BUSINESS } from '../config';
@@ -14,7 +15,9 @@ const photo = coverFor('furniture') ?? coverFor('libraries') ?? workItems[0];
   title="אודות"
   description="יואב ברוייר, נגר והנדימן בתל אביב-יפו. נגרות ועבודות בית בהתאמה אישית, עם גימור נקי ותשומת לב לפרטים. שירות גם באנגלית."
 >
-  <section class="page-x pt-10 pb-16 md:pt-14" aria-labelledby="about-title">
+  <Breadcrumbs items={[{ label: 'אודות' }]} />
+
+  <section class="page-x pt-4 pb-16 md:pt-6" aria-labelledby="about-title">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
       <div>
         <h1 id="about-title" class="text-step-4 md:text-step-5">נעים להכיר, אני יואב</h1>

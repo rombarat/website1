@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import { BUSINESS, mailHref, telHref, waHref, WA_DEFAULT_HE } from '../config';
 
@@ -11,7 +12,9 @@ const jobTypes = ['ספרייה או ארון בהתאמה', 'נגרות מטב�
   description="יצירת קשר עם יואב ברוייר, נגר והנדימן בתל אביב-יפו: וואטסאפ וטלפון 052-3229488, מייל ybreuer91@gmail.com. מדידה בבית בתיאום מראש."
   noFloat
 >
-  <section class="page-x pt-10 pb-16 md:pt-14" aria-labelledby="contact-title">
+  <Breadcrumbs items={[{ label: 'צור קשר' }]} />
+
+  <section class="page-x pt-4 pb-16 md:pt-6" aria-labelledby="contact-title">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
       <div>
         <h1 id="contact-title" class="text-step-4 md:text-step-5">צור קשר</h1>

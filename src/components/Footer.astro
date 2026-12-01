@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import { SERVICES } from '../data/services';
 import { BUSINESS, CREDIT, FACEBOOK_URL, INSTAGRAM_URL, NAV_HE, mailHref, telHref, waHref, WA_DEFAULT_HE, WA_DEFAULT_EN } from '../config';
 
 interface Props {
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="on-dark mt-16 md:mt-24 bg-graphite text-paper">
-  <div class="page-x grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8">
+  <div class="page-x grid gap-10 py-14 md:grid-cols-2 md:gap-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
     <div>
       <div class="flex items-center gap-2.5">
         <Logo class="h-8 w-8 text-oak" />
@@ -70,6 +71,23 @@ const year = new Date().getFullYear();
         </li>
       </ul>
     </div>
+
+    {
+      isHe && (
+        <div>
+          <h2 class="font-sans text-step-0 font-semibold text-oak">שירותים</h2>
+          <ul class="mt-3">
+            {SERVICES.map((sv) => (
+              <li>
+                <a href={`/services/${sv.id}`} class="inline-flex min-h-11 items-center no-underline hover:text-oak">
+                  {sv.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
 
     <div>
       <h2 class="font-sans text-step-0 font-semibold text-oak">{isHe ? 'באתר' : 'On this site'}</h2>

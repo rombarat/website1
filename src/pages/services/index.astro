@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import WorkPicture from '../components/WorkPicture.astro';
-import Steps from '../components/Steps.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { SERVICES } from '../data/services';
-import { coverFor } from '../lib/work';
+import Base from '../../layouts/Base.astro';
+import WorkPicture from '../../components/WorkPicture.astro';
+import Steps from '../../components/Steps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SERVICES } from '../../data/services';
+import { coverFor } from '../../lib/work';
 
 const blocks = SERVICES.map((s) => ({
   ...s,
@@ -16,17 +17,19 @@ const blocks = SERVICES.map((s) => ({
   title="שירותים"
   description="ספריות ואחסון בהתאמה, נגרות מטבחים, רהיטי עץ מלא ועבודות הנדימן ותיקונים בתל אביב-יפו. מדידה בבית ובתיאום מראש."
 >
-  <section class="page-x pt-10 pb-4 md:pt-14" aria-labelledby="services-title">
+  <Breadcrumbs items={[{ label: 'שירותים' }]} />
+
+  <section class="page-x pt-4 pb-4 md:pt-6" aria-labelledby="services-title">
     <h1 id="services-title" class="text-step-4 md:text-step-5">שירותים</h1>
     <p class="mt-4 max-w-[52ch] text-step-1 text-graphite-soft">
       נגרות ועבודות בית בהתאמה אישית. כל עבודה מתחילה במדידה אצלכם בבית ונבנית לפי החלל, לפי השימוש ולפי מה שחשוב לכם.
     </p>
-    <nav aria-label="קפיצה לשירות" class="mt-8">
+    <nav aria-label="עמודי השירותים" class="mt-8">
       <ul class="flex flex-wrap gap-x-6 gap-y-1">
         {
           blocks.map((s) => (
             <li>
-              <a href={`#${s.id}`} class="link inline-flex min-h-11 items-center font-semibold">
+              <a href={`/services/${s.id}`} class="link inline-flex min-h-11 items-center font-semibold">
                 {s.title}
               </a>
             </li>
@@ -48,7 +51,9 @@ const blocks = SERVICES.map((s) => ({
         >
           <div class:list={[s.cover && i % 2 === 1 && 'md:order-2']}>
             <h2 id={`${s.id}-title`} class="text-step-3 md:text-step-4">
-              {s.title}
+              <a href={`/services/${s.id}`} class="no-underline transition-colors duration-150 hover:text-oak-dark">
+                {s.title}
+              </a>
             </h2>
             <p class="mt-4 max-w-[46ch] text-step-1 leading-relaxed">{s.lead}</p>
             <ul class="mt-6 max-w-[46ch] border-t border-graphite">
@@ -56,10 +61,13 @@ const blocks = SERVICES.map((s) => ({
                 <li class="border-b border-rule py-3 text-graphite-soft">{p}</li>
               ))}
             </ul>
+            <a href={`/services/${s.id}`} class="btn btn-outline mt-6">
+              עוד על {s.short}
+            </a>
           </div>
           {s.cover && (
             <figure class:list={[i % 2 === 1 && 'md:order-1']}>
-              <a href={`/work?c=${s.cover.category}`} class="group block">
+              <a href={`/services/${s.id}`} class="group block" tabindex="-1" aria-hidden="true">
                 <span class="block overflow-hidden bg-graphite/10">
                   <WorkPicture
                     item={s.cover}
@@ -68,7 +76,7 @@ const blocks = SERVICES.map((s) => ({
                   />
                 </span>
                 <figcaption class="mt-2 text-step--1 font-semibold text-graphite-soft group-hover:text-oak-dark">
-                  עוד עבודות: {s.cover.categoryHe}
+                  {s.cover.categoryHe}
                 </figcaption>
               </a>
             </figure>

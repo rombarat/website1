@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WorkPicture from '../../components/WorkPicture.astro';
+import Icon from '../../components/Icon.astro';
+import Steps from '../../components/Steps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICES } from '../../data/services';
+import { workItems, coverFor } from '../../lib/work';
+import { waHref } from '../../config';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { service: s.id } }));
+}
+
+const { service } = Astro.params;
+const s = SERVICES.find((x) => x.id === service)!;
+const photos = workItems.filter((w) => s.categories.includes(w.category));
+const cover = s.categories.map(coverFor).find(Boolean);
+const rest = photos.filter((p) => p !== cover);
+const others = SERVICES.filter((x) => x.id !== s.id);
+const og = cover ? cover.image : undefined;
+const waText = `שלום יואב, הגעתי מהאתר ואשמח לשאול על ${s.title}.`;
+---
+
+<Base title={s.title} description={s.description} ogImage={og}>
+  <Breadcrumbs items={[{ label: 'שירותים', href: '/services' }, { label: s.title }]} />
+
+  <section class="page-x pt-4 pb-14 md:pt-6" aria-labelledby="svc-title">
+    <div class:list={['grid items-start gap-10 lg:gap-14', cover && 'lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]']}>
+      <div>
+        <h1 id="svc-title" class="text-step-4 md:text-step-5">{s.title}</h1>
+        <p class="mt-5 max-w-[48ch] text-step-1 leading-relaxed">{s.lead}</p>
+        <p class="mt-4 max-w-[52ch] leading-relaxed text-graphite-soft">{s.detail}</p>
+        <h2 class="mt-10 font-sans text-step-0 font-semibold">מה אפשר להזמין</h2>
+        <ul class="mt-3 max-w-[46ch] border-t border-graphite">
+          {s.points.map((p) => <li class="border-b border-rule py-3">{p}</li>)}
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={waHref(waText)} target="_blank" rel="noopener" class="btn btn-primary">
+            <Icon name="whatsapp" />
+            שאלו על {s.short} בוואטסאפ
+          </a>
+          <a href="/contact" class="btn btn-outline">לטופס יצירת קשר</a>
+        </div>
+      </div>
+      {
+        cover && (
+          <figure>
+            <WorkPicture
+              item={cover}
+              eager
+              sizes="(min-width: 1216px) 580px, (min-width: 1024px) 48vw, 100vw"
+              class="aspect-[4/5] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
+            />
+            <figcaption class="sr-only">{cover.alt}</figcaption>
+          </figure>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    rest.length > 0 && (
+      <section class="page-x py-10" aria-labelledby="svc-work">
+        <div class="dim-rule" />
+        <div class="flex flex-wrap items-end justify-between gap-4 pt-12">
+          <h2 id="svc-work" class="text-step-3">עבודות בתחום</h2>
+          <a href={`/work?c=${s.categories[0]}`} class="link inline-flex min-h-11 items-center font-semibold">
+            לגלריה המלאה
+          </a>
+        </div>
+        <ul class:list={['mt-8 grid grid-cols-2 gap-3 md:gap-4', rest.length >= 3 && 'md:grid-cols-3']}>
+          {rest.slice(0, 6).map((p) => (
+            <li>
+              <a href={`/work?c=${p.category}`} class="group block">
+                <span class="block overflow-hidden bg-graphite/10">
+                  <WorkPicture
+                    item={p}
+                    sizes="(min-width: 1216px) 380px, (min-width: 768px) 31vw, 48vw"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <Steps />
+
+  <section class="page-x pb-6" aria-labelledby="svc-more">
+    <h2 id="svc-more" class="text-step-2">שירותים נוספים</h2>
+    <ul class="mt-4 grid border-t border-graphite sm:grid-cols-3 sm:gap-x-6">
+      {
+        others.map((o) => (
+          <li class="border-b border-rule">
+            <a href={`/services/${o.id}`} class="group flex min-h-14 items-center py-3 no-underline">
+              <span class="font-display text-step-1 transition-colors duration-150 group-hover:text-oak-dark">{o.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CtaBand />
+</Base>

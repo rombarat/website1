@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { BUSINESS, mailHref, telHref } from '../config';
 
 // Update this date whenever the statement or the site's accessibility changes.
@@ -7,7 +8,9 @@ const updated = 'דצמבר 2026';
 ---
 
 <Base title="הצהרת נגישות" description="הצהרת הנגישות של אתר יואב ברוייר – נגר והנדימן: התאמות הנגישות באתר ודרכי פנייה בנושא נגישות.">
-  <article class="page-x pt-10 pb-8 md:pt-14" aria-labelledby="a11y-title">
+  <Breadcrumbs items={[{ label: 'הצהרת נגישות' }]} />
+
+  <article class="page-x pt-4 pb-8 md:pt-6" aria-labelledby="a11y-title">
     <h1 id="a11y-title" class="text-step-4 md:text-step-5">הצהרת נגישות</h1>
     <div class="prose-he mt-8 max-w-[64ch] space-y-10 leading-relaxed">
       <section>

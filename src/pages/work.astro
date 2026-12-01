@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WorkPicture from '../components/WorkPicture.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -18,7 +19,9 @@ const items = await Promise.all(
   title="עבודות"
   description="גלריית עבודות של יואב ברוייר: ספריות, ארונות ואחסון, מטבחים, רהיטים מעץ מלא ותיקונים והתקנות בבתים בתל אביב-יפו."
 >
-  <section class="page-x pt-10 pb-6 md:pt-14" aria-labelledby="work-title">
+  <Breadcrumbs items={[{ label: 'עבודות' }]} />
+
+  <section class="page-x pt-4 pb-6 md:pt-6" aria-labelledby="work-title">
     <h1 id="work-title" class="text-step-4 md:text-step-5">עבודות</h1>
     <p class="mt-4 max-w-[52ch] text-step-1 text-graphite-soft">עבודות שבניתי והתקנתי בבתים של לקוחות. לחצו על תמונה כדי לראות אותה בגדול.</p>
 
