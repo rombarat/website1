@@ -8,8 +8,8 @@ import { waHref, WA_DEFAULT_HE, BUSINESS } from '../config';
 const { widthCm, heightCm } = HERO_DIMENSIONS;
 ---
 
-<section class="page-x pt-8 pb-16 md:pt-14 md:pb-24" aria-labelledby="hero-title">
-  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+<section class="page-x pt-5 pb-12 md:pt-14 md:pb-24" aria-labelledby="hero-title">
+  <div class="grid items-center gap-7 md:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
     <div class="order-2 lg:order-1">
       <h1 id="hero-title" class="max-w-[13ch] text-step-4 md:text-step-5">נגרות בהתאמה מדויקת לבית שלך</h1>
       <p class="mt-5 max-w-[44ch] text-step-1 text-graphite-soft">
@@ -35,10 +35,10 @@ const { widthCm, heightCm } = HERO_DIMENSIONS;
             item={heroItem}
             eager
             sizes="(min-width: 1216px) 680px, (min-width: 1024px) 56vw, 100vw"
-            class="block aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5] xl:aspect-[5/6]"
+            class="block aspect-[4/3] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5] lg:max-h-[min(78vh,46rem)] xl:aspect-[5/6]"
           />
         ) : (
-          <div class="aspect-[5/4] w-full bg-graphite lg:aspect-[4/5]">
+          <div class="aspect-[4/3] w-full bg-graphite sm:aspect-[5/4] lg:aspect-[4/5]">
             {/* Line drawing of a bookshelf, shown until the work photos are added */}
             <svg viewBox="0 0 400 480" class="h-full w-full p-[12%] text-oak" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="40" y="20" width="320" height="440" />

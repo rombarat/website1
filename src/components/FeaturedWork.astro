@@ -23,12 +23,12 @@ const sizes = [
 
 {
   featuredItems.length > 0 && (
-    <section class="page-x py-20" aria-labelledby="featured-title">
+    <section class="page-x py-12 md:py-20" aria-labelledby="featured-title">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 id="featured-title" class="text-step-3 md:text-step-4">עבודות נבחרות</h2>
         <a href="/work" class="link inline-flex min-h-11 items-center font-semibold">לכל העבודות</a>
       </div>
-      <ul class="mt-10 grid auto-rows-[minmax(10rem,auto)] grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
+      <ul class="mt-8 md:mt-10 grid auto-rows-[minmax(10rem,auto)] grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
         {featuredItems.map((item, i) => (
           <li class={layout[i]}>
             <a href={`/work?c=${item.category}`} class="group flex h-full flex-col no-underline">

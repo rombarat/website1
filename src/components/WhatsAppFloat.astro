@@ -9,6 +9,7 @@ const { lang } = Astro.props;
 const label = lang === 'he' ? 'שליחת הודעה ליואב בוואטסאפ' : 'Message Yoav on WhatsApp';
 ---
 
+<aside aria-label={lang === 'he' ? 'יצירת קשר מהירה' : 'Quick contact'}>
 <a
   href={waHref(lang === 'he' ? WA_DEFAULT_HE : WA_DEFAULT_EN)}
   target="_blank"
@@ -19,3 +20,4 @@ const label = lang === 'he' ? 'שליחת הודעה ליואב בוואטסאפ
 >
   <Icon name="whatsapp" class="h-7 w-7" />
 </a>
+</aside>

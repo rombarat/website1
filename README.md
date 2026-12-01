@@ -1,0 +1,60 @@
+# יואב ברוייר – נגר והנדימן
+
+אתר תדמית סטטי: Astro 7 + Tailwind CSS 4, עברית RTL, עם עמוד אחד באנגלית.
+
+## עמודים
+
+| כתובת | עמוד |
+|---|---|
+| `/` | בית |
+| `/work` | עבודות: גלריה עם סינון ו-lightbox (אפשר לקשר לסינון: `/work?c=kitchens`) |
+| `/services` | שירותים |
+| `/about` | אודות |
+| `/contact` | צור קשר: טופס שנפתח כהודעת וואטסאפ |
+| `/en` | English |
+| `/accessibility` | הצהרת נגישות |
+
+## הרצה מקומית
+
+דרוש Node 22 ומעלה.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+`npm run build` מייצר את האתר בתיקייה `dist/`, ו-`npm run preview` מגיש אותו מקומית.
+
+## איפה עורכים מה
+
+- **פרטי העסק, טלפון, מייל, קישורי רשתות:** `src/config.ts`. את `FACEBOOK_URL` ואת `INSTAGRAM_URL` ממלאים שם, והאייקונים בפוטר מופיעים רק אחרי שהם מולאו.
+- **תמונות העבודות:** הקבצים נמצאים ב-`src/assets/work/`, והתיאורים ב-`src/data/work.ts`. לכל תמונה יש קטגוריה, טקסט alt בעברית (ואופציונלית באנגלית), ושדות שקובעים אם היא תמונת ה-hero, אחת משש התמונות הנבחרות בעמוד הבית או התמונה של שירות. תמונה מופיעה באתר רק אם יש לה קובץ, קטגוריה וטקסט alt.
+- **המידות על תמונת ה-hero:** `HERO_DIMENSIONS` ב-`src/data/work.ts`.
+- **טקסטים של שירותים, "איך זה עובד" והביקורת:** `src/data/services.ts`.
+- **צבעים ופונטים:** `src/styles/global.css` (בלוק `@theme`).
+
+כל התמונות עוברות דרך `astro:assets`: המרה ל-WebP, srcset בכמה רוחבים ו-lazy loading. תמונת השיתוף (Open Graph) נוצרת אוטומטית מתמונת ה-hero.
+
+## פריסה ל-Vercel דרך GitHub
+
+1. מעלים את הריפו ל-GitHub (כבר קיים: `rombarat/website1`).
+2. ב-Vercel: **Add New… ← Project**, בוחרים את הריפו ולוחצים **Import**.
+3. Vercel מזהה את Astro לבד. ההגדרות צריכות להיות:
+   - Framework Preset: **Astro**
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+4. לוחצים **Deploy**. מכאן כל push לענף הראשי מעלה גרסה חדשה, וכל ענף אחר מקבל כתובת תצוגה מקדימה.
+5. **דומיין משלכם:** ב-**Settings ← Domains** מוסיפים את הדומיין ומעדכנים את רשומות ה-DNS לפי ההוראות של Vercel. אחר כך, ב-**Settings ← Environment Variables**, מוסיפים `SITE_URL` עם הכתובת המלאה (למשל `https://example.co.il`) ומריצים Redeploy, כדי שה-canonical, ה-sitemap וה-Open Graph יצביעו לדומיין הנכון. כל עוד `SITE_URL` לא מוגדר, האתר משתמש בכתובת הייצור של Vercel.
+
+## SEO
+
+- לכל עמוד יש title, description, canonical ו-Open Graph.
+- `sitemap-index.xml` נוצר בכל build, ו-`robots.txt` מצביע אליו.
+- נתונים מובנים מסוג schema.org `HomeAndConstructionBusiness` (טלפון, מייל, אזור שירות, דירוג באיזי) נמצאים ב-`src/layouts/Base.astro`.
